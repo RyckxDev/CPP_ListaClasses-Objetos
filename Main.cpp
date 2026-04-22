@@ -1,18 +1,35 @@
 #include <iostream>
 using namespace std;
 
+/*
+1-) Criar uma classe matemática que contenham dois atributos da classe A, B inteiros e os seguintes métodos:
+Entrada de dados; soma, multiplicação, subtração e divisão (fazer o tratamento da divisão, não dividir por zero)
+*/
+
 class matematica {
-    public:
-        int soma(int a, int b) {
+    public: 
+        int a, b; // Atributos da classe
+
+        int entradaDados() {
+            cout << "Digite o primeiro número: ";
+            cin >> a;
+            cout << "Digite o segundo número: ";
+            cin >> b;
+        }
+
+        int soma() {
             return a + b;
         }
-        int subtracao(int a, int b) {
+
+        int subtracao() {
             return a - b;
         }
-        int multiplicacao(int a, int b) {
+
+        int multiplicacao() {
             return a * b;
         }
-        int divisao(int a, int b) {
+
+        int divisao() {
             if (b != 0) {
                 return a / b;
             } else {
@@ -24,14 +41,11 @@ class matematica {
 
 int main() {
     matematica calc; // Cria um objeto da classe matematica
-    int num1, num2;
-    cout << "Digite o primeiro número: ";
-    cin >> num1;
-    cout << "Digite o segundo número: ";
-    cin >> num2;
-    cout << "Soma: " << calc.soma(num1, num2) << endl;
-    cout << "Subtração: " << calc.subtracao(num1, num2) << endl;
-    cout << "Multiplicação: " << calc.multiplicacao(num1, num2) << endl;
-    cout << "Divisão: " << calc.divisao(num1, num2) << endl;
+    calc.entradaDados();
+    cout << "Soma: " << calc.soma() << endl;
+    cout << "Subtração: " << calc.subtracao() << endl;
+    cout << "Multiplicação: " << calc.multiplicacao() << endl;
+    cout << "Divisão: " << calc.divisao() << endl;
     return 0;
 }
+
